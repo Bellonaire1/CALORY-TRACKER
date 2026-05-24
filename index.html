@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Track your daily calorie intake with this beautiful, easy-to-use calorie tracker. Set goals, log meals, and monitor your nutrition." />
+  <title>CaloriQ — Smart Calorie Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background blobs -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <h1>Calori<span class="accent">Q</span></h1>
+      </div>
+      <div class="header-actions">
+        <button id="btn-set-goal" class="btn-ghost" title="Set daily goal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="12" r="6"/>
+            <circle cx="12" cy="12" r="2"/>
+          </svg>
+          <span>Goal</span>
+        </button>
+        <button id="btn-clear-today" class="btn-ghost btn-danger-ghost" title="Clear today's entries">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+          </svg>
+          <span>Clear</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Date navigation -->
+    <nav class="date-nav" id="date-nav">
+      <button id="btn-prev-day" class="btn-icon" aria-label="Previous day">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+      <div class="date-display" id="date-display">
+        <span class="date-label" id="date-label">Today</span>
+        <span class="date-full" id="date-full">May 24, 2026</span>
+      </div>
+      <button id="btn-next-day" class="btn-icon" aria-label="Next day">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Stats dashboard -->
+    <section class="dashboard" id="dashboard">
+      <!-- Circular progress -->
+      <div class="progress-ring-container">
+        <svg class="progress-ring" width="200" height="200" viewBox="0 0 200 200">
+          <circle class="progress-ring-bg" cx="100" cy="100" r="85" />
+          <circle class="progress-ring-fill" id="progress-ring-fill" cx="100" cy="100" r="85" />
+        </svg>
+        <div class="progress-info">
+          <span class="progress-consumed" id="progress-consumed">0</span>
+          <span class="progress-label">of <span id="progress-goal">2000</span> kcal</span>
+        </div>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-remaining">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 20V10"/>
+              <path d="M12 20V4"/>
+              <path d="M6 20v-6"/>
+            </svg>
+          </div>
+          <div class="stat-text">
+            <span class="stat-value" id="stat-remaining">2000</span>
+            <span class="stat-label">Remaining</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-meals">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+              <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+              <line x1="6" y1="1" x2="6" y2="4"/>
+              <line x1="10" y1="1" x2="10" y2="4"/>
+              <line x1="14" y1="1" x2="14" y2="4"/>
+            </svg>
+          </div>
+          <div class="stat-text">
+            <span class="stat-value" id="stat-meals">0</span>
+            <span class="stat-label">Entries</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-avg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="20" x2="12" y2="10"/>
+              <line x1="18" y1="20" x2="18" y2="4"/>
+              <line x1="6" y1="20" x2="6" y2="16"/>
+            </svg>
+          </div>
+          <div class="stat-text">
+            <span class="stat-value" id="stat-avg">0</span>
+            <span class="stat-label">Avg / meal</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick add form -->
+    <section class="add-section">
+      <form id="add-form" class="add-form" autocomplete="off">
+        <div class="form-row">
+          <div class="input-group input-group-name">
+            <label for="input-name">Food / Meal</label>
+            <input type="text" id="input-name" placeholder="e.g. Grilled Chicken Salad" required />
+          </div>
+          <div class="input-group input-group-cal">
+            <label for="input-calories">Calories</label>
+            <input type="number" id="input-calories" placeholder="kcal" min="1" max="99999" required />
+          </div>
+        </div>
+        <div class="form-row form-row-bottom">
+          <div class="input-group input-group-category">
+            <label for="input-category">Category</label>
+            <select id="input-category">
+              <option value="breakfast">🌅 Breakfast</option>
+              <option value="lunch">☀️ Lunch</option>
+              <option value="dinner">🌙 Dinner</option>
+              <option value="snack">🍿 Snack</option>
+              <option value="drink">🥤 Drink</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-add" id="btn-add">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Add Entry
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Entries list -->
+    <section class="entries-section">
+      <div class="entries-header">
+        <h2>Today's Log</h2>
+        <div class="entries-filter">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="breakfast">🌅</button>
+          <button class="filter-btn" data-filter="lunch">☀️</button>
+          <button class="filter-btn" data-filter="dinner">🌙</button>
+          <button class="filter-btn" data-filter="snack">🍿</button>
+          <button class="filter-btn" data-filter="drink">🥤</button>
+        </div>
+      </div>
+      <div class="entries-list" id="entries-list">
+        <!-- Entries rendered by JS -->
+      </div>
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16.5 9.4l-9-5.19M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+        </div>
+        <p class="empty-title">No entries yet</p>
+        <p class="empty-subtitle">Start tracking by adding your first meal above</p>
+      </div>
+    </section>
+
+    <!-- Weekly chart -->
+    <section class="chart-section" id="chart-section">
+      <h2>Last 7 Days</h2>
+      <div class="chart-container" id="chart-container">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+  </div>
+
+  <!-- Goal modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="goal-modal">
+      <div class="modal-header">
+        <h3>Set Daily Calorie Goal</h3>
+        <button id="btn-close-modal" class="btn-icon" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="goal-presets">
+          <button class="preset-btn" data-goal="1500">1500</button>
+          <button class="preset-btn" data-goal="1800">1800</button>
+          <button class="preset-btn" data-goal="2000">2000</button>
+          <button class="preset-btn" data-goal="2200">2200</button>
+          <button class="preset-btn" data-goal="2500">2500</button>
+          <button class="preset-btn" data-goal="3000">3000</button>
+        </div>
+        <div class="input-group">
+          <label for="input-goal">Custom Goal (kcal)</label>
+          <input type="number" id="input-goal" placeholder="Enter your goal" min="500" max="10000" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-save-goal" class="btn-primary">Save Goal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm clear modal -->
+  <div class="modal-overlay" id="confirm-overlay">
+    <div class="modal modal-sm" id="confirm-modal">
+      <div class="modal-header">
+        <h3>Clear Today's Entries?</h3>
+        <button id="btn-close-confirm" class="btn-icon" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>This will permanently delete all entries for the selected date. This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-cancel-clear" class="btn-ghost">Cancel</button>
+        <button id="btn-confirm-clear" class="btn-danger">Delete All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
